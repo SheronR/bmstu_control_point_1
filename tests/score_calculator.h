@@ -34,42 +34,42 @@ private:
 
   void initializeTasks() {
     // Простые задания (15 заданий)
-    tasks_["Task01_ArraySum"] = TaskInfo("Задание 1: Сумма массива", 0.5);
-    tasks_["Task02_ArrayMax"] = TaskInfo("Задание 2: Максимум массива", 0.5);
-    tasks_["Task03_ArrayMin"] = TaskInfo("Задание 3: Минимум массива", 0.5);
-    tasks_["Task04_ArrayReverse"] =
-        TaskInfo("Задание 4: Разворот массива", 0.5);
-    tasks_["Task05_CountEven"] = TaskInfo("Задание 5: Подсчёт чётных", 0.5);
-    tasks_["Task06_ArrayFind"] = TaskInfo("Задание 6: Поиск элемента", 0.5);
-    tasks_["Task07_ArrayCopy"] =
-        TaskInfo("Задание 7: Копирование массива", 0.5);
-    tasks_["Task08_BubbleSort"] =
-        TaskInfo("Задание 8: Сортировка пузырьком", 0.5);
-    tasks_["Task09_RotateLeft"] =
-        TaskInfo("Задание 9: Циклический сдвиг влево", 0.5);
-    tasks_["Task10_MergeSorted"] =
-        TaskInfo("Задание 10: Слияние массивов", 0.5);
-    tasks_["Task11_RemoveDuplicates"] =
-        TaskInfo("Задание 11: Удаление дубликатов", 0.5);
-    tasks_["Task12_SecondLargest"] =
-        TaskInfo("Задание 12: Второй максимум", 1.0);
-    tasks_["Task13_IsSorted"] =
-        TaskInfo("Задание 13: Проверка отсортированности", 1.0);
-    tasks_["Task14_MaxFrequency"] =
-        TaskInfo("Задание 14: Частота элемента", 1.0);
-    tasks_["Task15_TwoSum"] = TaskInfo("Задание 15: Two Sum (malloc)", 1.5);
+    tasks_["Task01_ArrayProduct"] =
+        TaskInfo("Задание 1: Произведение массива", 0.5);
+    tasks_["Task02_ArrayAverage"] =
+        TaskInfo("Задание 2: Среднее арифметическое", 0.5);
+    tasks_["Task03_CountNegative"] =
+        TaskInfo("Задание 3: Подсчёт отрицательных", 0.5);
+    tasks_["Task04_DigitSum"] = TaskInfo("Задание 4: Сумма цифр числа", 0.5);
+    tasks_["Task05_Factorial"] = TaskInfo("Задание 5: Факториал", 0.5);
+    tasks_["Task06_GCD"] = TaskInfo("Задание 6: НОД (Евклид)", 0.5);
+    tasks_["Task07_IsPrime"] = TaskInfo("Задание 7: Проверка на простоту", 0.5);
+    tasks_["Task08_FillFibonacci"] =
+        TaskInfo("Задание 8: Числа Фибоначчи", 0.5);
+    tasks_["Task09_DotProduct"] =
+        TaskInfo("Задание 9: Скалярное произведение", 0.5);
+    tasks_["Task10_CountInRange"] =
+        TaskInfo("Задание 10: Подсчёт в диапазоне", 0.5);
+    tasks_["Task11_RotateRight"] =
+        TaskInfo("Задание 11: Циклический сдвиг вправо", 0.5);
+    tasks_["Task12_ArrayMedian"] = TaskInfo("Задание 12: Медиана массива", 1.0);
+    tasks_["Task13_AllUnique"] = TaskInfo("Задание 13: Все уникальны", 1.0);
+    tasks_["Task14_ArrayIntersection"] =
+        TaskInfo("Задание 14: Пересечение массивов (malloc)", 1.0);
+    tasks_["Task15_SetDifference"] =
+        TaskInfo("Задание 15: Разность множеств (malloc)", 1.5);
 
     // Сложные задания (5 заданий)
-    tasks_["Task16_FilterPositive"] =
-        TaskInfo("Задание 16: Фильтрация (malloc)", 3.0);
-    tasks_["Task17_MatrixTranspose"] =
-        TaskInfo("Задание 17: Транспонирование матрицы (malloc)", 3.0);
-    tasks_["Task18_SpiralOrder"] =
-        TaskInfo("Задание 18: Спиральный обход (malloc)", 4.0);
-    tasks_["Task19_StringSplit"] =
-        TaskInfo("Задание 19: Разбиение строки (malloc)", 5.0);
-    tasks_["Task20_PolynomialMultiply"] =
-        TaskInfo("Задание 20: Умножение полиномов (malloc)", 5.0);
+    tasks_["Task16_MatrixMultiply"] =
+        TaskInfo("Задание 16: Умножение матриц (malloc)", 3.0);
+    tasks_["Task17_SieveOfEratosthenes"] =
+        TaskInfo("Задание 17: Решето Эратосфена (malloc)", 3.0);
+    tasks_["Task18_MaxSubarraySum"] =
+        TaskInfo("Задание 18: Макс. подмассив — Кадане (malloc)", 4.0);
+    tasks_["Task19_IntToBase"] =
+        TaskInfo("Задание 19: Число в систему счисления (malloc)", 5.0);
+    tasks_["Task20_SortStrings"] =
+        TaskInfo("Задание 20: Сортировка строк", 5.0);
   }
 
   std::string getTaskPrefix(const std::string &testSuiteName) const {

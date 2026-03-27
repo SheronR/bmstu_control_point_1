@@ -6,609 +6,690 @@ extern "C" {
 #include "student_tasks.h"
 }
 
-// ========== Задание 1: Сумма массива (0.5 балла) ==========
-TEST(Task01_ArraySum, SingleElement) {
-  int arr[] = {42};
-  EXPECT_EQ(arraySum(arr, 1), 42);
+// ========== Задание 1: Произведение массива (0.5 балла) ==========
+TEST(Task01_ArrayProduct, SingleElement) {
+  int arr[] = {7};
+  EXPECT_EQ(arrayProduct(arr, 1), 7);
 }
 
-TEST(Task01_ArraySum, MultiplePositive) {
-  int arr[] = {1, 2, 3, 4, 5};
-  EXPECT_EQ(arraySum(arr, 5), 15);
-}
-
-TEST(Task01_ArraySum, WithNegatives) {
-  int arr[] = {-1, -2, -3};
-  EXPECT_EQ(arraySum(arr, 3), -6);
-
-  int arr2[] = {10, -10, 20, -20};
-  EXPECT_EQ(arraySum(arr2, 4), 0);
-}
-
-// ========== Задание 2: Максимум массива (0.5 балла) ==========
-TEST(Task02_ArrayMax, SingleElement) {
-  int arr[] = {42};
-  EXPECT_EQ(arrayMax(arr, 1), 42);
-}
-
-TEST(Task02_ArrayMax, AllPositive) {
-  int arr[] = {3, 1, 4, 1, 5, 9, 2, 6};
-  EXPECT_EQ(arrayMax(arr, 8), 9);
-}
-
-TEST(Task02_ArrayMax, WithNegatives) {
-  int arr[] = {-5, -1, -3, -2};
-  EXPECT_EQ(arrayMax(arr, 4), -1);
-
-  int arr2[] = {-10, 0, 10};
-  EXPECT_EQ(arrayMax(arr2, 3), 10);
-}
-
-// ========== Задание 3: Минимум массива (0.5 балла) ==========
-TEST(Task03_ArrayMin, SingleElement) {
-  int arr[] = {42};
-  EXPECT_EQ(arrayMin(arr, 1), 42);
-}
-
-TEST(Task03_ArrayMin, AllPositive) {
-  int arr[] = {3, 1, 4, 1, 5, 9, 2, 6};
-  EXPECT_EQ(arrayMin(arr, 8), 1);
-}
-
-TEST(Task03_ArrayMin, WithNegatives) {
-  int arr[] = {-5, -1, -3, -2};
-  EXPECT_EQ(arrayMin(arr, 4), -5);
-
-  int arr2[] = {-10, 0, 10};
-  EXPECT_EQ(arrayMin(arr2, 3), -10);
-}
-
-// ========== Задание 4: Разворот массива (0.5 балла) ==========
-TEST(Task04_ArrayReverse, SingleElement) {
-  int arr[] = {1};
-  arrayReverse(arr, 1);
-  EXPECT_EQ(arr[0], 1);
-}
-
-TEST(Task04_ArrayReverse, EvenLength) {
+TEST(Task01_ArrayProduct, MultiplePositive) {
   int arr[] = {1, 2, 3, 4};
-  arrayReverse(arr, 4);
-  int expected[] = {4, 3, 2, 1};
-  for (int i = 0; i < 4; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+  EXPECT_EQ(arrayProduct(arr, 4), 24);
 }
 
-TEST(Task04_ArrayReverse, OddLength) {
+TEST(Task01_ArrayProduct, WithNegatives) {
+  int arr[] = {-1, 2, -3};
+  EXPECT_EQ(arrayProduct(arr, 3), 6);
+
+  int arr2[] = {2, -3, 4};
+  EXPECT_EQ(arrayProduct(arr2, 3), -24);
+}
+
+TEST(Task01_ArrayProduct, WithZero) {
+  int arr[] = {1, 0, 3};
+  EXPECT_EQ(arrayProduct(arr, 3), 0);
+}
+
+// ========== Задание 2: Среднее арифметическое (0.5 балла) ==========
+TEST(Task02_ArrayAverage, SingleElement) {
+  int arr[] = {10};
+  EXPECT_DOUBLE_EQ(arrayAverage(arr, 1), 10.0);
+}
+
+TEST(Task02_ArrayAverage, MultipleElements) {
   int arr[] = {1, 2, 3, 4, 5};
-  arrayReverse(arr, 5);
-  int expected[] = {5, 4, 3, 2, 1};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+  EXPECT_DOUBLE_EQ(arrayAverage(arr, 5), 3.0);
 }
 
-// ========== Задание 5: Подсчёт чётных (0.5 балла) ==========
-TEST(Task05_CountEven, NoEven) {
-  int arr[] = {1, 3, 5, 7};
-  EXPECT_EQ(countEven(arr, 4), 0);
+TEST(Task02_ArrayAverage, NonIntegerResult) {
+  int arr[] = {1, 2};
+  EXPECT_DOUBLE_EQ(arrayAverage(arr, 2), 1.5);
+
+  int arr2[] = {1, 2, 4};
+  EXPECT_NEAR(arrayAverage(arr2, 3), 2.333333, 0.001);
 }
 
-TEST(Task05_CountEven, AllEven) {
-  int arr[] = {2, 4, 6, 8};
-  EXPECT_EQ(countEven(arr, 4), 4);
+TEST(Task02_ArrayAverage, WithNegatives) {
+  int arr[] = {-10, 10};
+  EXPECT_DOUBLE_EQ(arrayAverage(arr, 2), 0.0);
 }
 
-TEST(Task05_CountEven, Mixed) {
-  int arr[] = {1, 2, 3, 4, 6};
-  EXPECT_EQ(countEven(arr, 5), 3);
-
-  int arr2[] = {0, -2, 3, -4};
-  EXPECT_EQ(countEven(arr2, 4), 3); // 0, -2, -4
+// ========== Задание 3: Подсчёт отрицательных (0.5 балла) ==========
+TEST(Task03_CountNegative, NoNegatives) {
+  int arr[] = {1, 2, 3, 0};
+  EXPECT_EQ(countNegative(arr, 4), 0);
 }
 
-// ========== Задание 6: Поиск элемента (0.5 балла) ==========
-TEST(Task06_ArrayFind, NotFound) {
-  int arr[] = {1, 2, 3};
-  EXPECT_EQ(arrayFind(arr, 3, 5), -1);
+TEST(Task03_CountNegative, AllNegative) {
+  int arr[] = {-1, -2, -3};
+  EXPECT_EQ(countNegative(arr, 3), 3);
 }
 
-TEST(Task06_ArrayFind, Found) {
-  int arr[] = {10, 20, 30, 40};
-  EXPECT_EQ(arrayFind(arr, 4, 20), 1);
-  EXPECT_EQ(arrayFind(arr, 4, 10), 0);
-  EXPECT_EQ(arrayFind(arr, 4, 40), 3);
+TEST(Task03_CountNegative, Mixed) {
+  int arr[] = {-1, 2, -3, 4, -5};
+  EXPECT_EQ(countNegative(arr, 5), 3);
+
+  int arr2[] = {0, -1, 0, -2};
+  EXPECT_EQ(countNegative(arr2, 4), 2);
 }
 
-TEST(Task06_ArrayFind, FirstOccurrence) {
-  int arr[] = {5, 3, 5, 3, 5};
-  EXPECT_EQ(arrayFind(arr, 5, 5), 0);
-  EXPECT_EQ(arrayFind(arr, 5, 3), 1);
+// ========== Задание 4: Сумма цифр (0.5 балла) ==========
+TEST(Task04_DigitSum, Zero) { EXPECT_EQ(digitSum(0), 0); }
+
+TEST(Task04_DigitSum, SingleDigit) {
+  EXPECT_EQ(digitSum(5), 5);
+  EXPECT_EQ(digitSum(9), 9);
 }
 
-// ========== Задание 7: Копирование массива (0.5 балла) ==========
-TEST(Task07_ArrayCopy, SingleElement) {
-  int src[] = {42};
-  int dest[1];
-  arrayCopy(dest, src, 1);
-  EXPECT_EQ(dest[0], 42);
+TEST(Task04_DigitSum, MultipleDigits) {
+  EXPECT_EQ(digitSum(1234), 10);
+  EXPECT_EQ(digitSum(999), 27);
+  EXPECT_EQ(digitSum(100), 1);
 }
 
-TEST(Task07_ArrayCopy, NormalCopy) {
-  int src[] = {1, 2, 3, 4, 5};
-  int dest[5];
-  arrayCopy(dest, src, 5);
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(dest[i], src[i]);
+TEST(Task04_DigitSum, Negative) {
+  EXPECT_EQ(digitSum(-56), 11);
+  EXPECT_EQ(digitSum(-1234), 10);
 }
 
-TEST(Task07_ArrayCopy, WithNegatives) {
-  int src[] = {-10, 0, 10, -20, 20};
-  int dest[5];
-  arrayCopy(dest, src, 5);
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(dest[i], src[i]);
+// ========== Задание 5: Факториал (0.5 балла) ==========
+TEST(Task05_Factorial, Zero) { EXPECT_EQ(factorial(0), 1); }
+
+TEST(Task05_Factorial, One) { EXPECT_EQ(factorial(1), 1); }
+
+TEST(Task05_Factorial, SmallNumbers) {
+  EXPECT_EQ(factorial(5), 120);
+  EXPECT_EQ(factorial(6), 720);
+  EXPECT_EQ(factorial(10), 3628800);
 }
 
-// ========== Задание 8: Сортировка пузырьком (0.5 балла) ==========
-TEST(Task08_BubbleSort, AlreadySorted) {
-  int arr[] = {1, 2, 3, 4, 5};
-  bubbleSort(arr, 5);
-  int expected[] = {1, 2, 3, 4, 5};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+TEST(Task05_Factorial, LargerNumbers) {
+  EXPECT_EQ(factorial(12), 479001600LL);
+  EXPECT_EQ(factorial(15), 1307674368000LL);
 }
 
-TEST(Task08_BubbleSort, ReverseSorted) {
-  int arr[] = {5, 4, 3, 2, 1};
-  bubbleSort(arr, 5);
-  int expected[] = {1, 2, 3, 4, 5};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+// ========== Задание 6: НОД (0.5 балла) ==========
+TEST(Task06_GCD, SameNumbers) {
+  EXPECT_EQ(gcd(5, 5), 5);
+  EXPECT_EQ(gcd(12, 12), 12);
 }
 
-TEST(Task08_BubbleSort, Unsorted) {
-  int arr[] = {3, 1, 4, 1, 5, 9, 2, 6};
-  bubbleSort(arr, 8);
-  int expected[] = {1, 1, 2, 3, 4, 5, 6, 9};
-  for (int i = 0; i < 8; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+TEST(Task06_GCD, OneIsMultiple) {
+  EXPECT_EQ(gcd(6, 3), 3);
+  EXPECT_EQ(gcd(15, 5), 5);
 }
 
-TEST(Task08_BubbleSort, WithNegatives) {
-  int arr[] = {-3, 5, -1, 0, 2};
-  bubbleSort(arr, 5);
-  int expected[] = {-3, -1, 0, 2, 5};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+TEST(Task06_GCD, Coprime) {
+  EXPECT_EQ(gcd(7, 13), 1);
+  EXPECT_EQ(gcd(17, 19), 1);
 }
 
-// ========== Задание 9: Циклический сдвиг влево (0.5 балла) ==========
-TEST(Task09_RotateLeft, RotateByZero) {
-  int arr[] = {1, 2, 3, 4, 5};
-  rotateLeft(arr, 5, 0);
-  int expected[] = {1, 2, 3, 4, 5};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+TEST(Task06_GCD, General) {
+  EXPECT_EQ(gcd(12, 8), 4);
+  EXPECT_EQ(gcd(54, 24), 6);
+  EXPECT_EQ(gcd(48, 18), 6);
 }
 
-TEST(Task09_RotateLeft, RotateByTwo) {
-  int arr[] = {1, 2, 3, 4, 5};
-  rotateLeft(arr, 5, 2);
-  int expected[] = {3, 4, 5, 1, 2};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+// ========== Задание 7: Простое число (0.5 балла) ==========
+TEST(Task07_IsPrime, NotPrime) {
+  EXPECT_FALSE(isPrime(0));
+  EXPECT_FALSE(isPrime(1));
+  EXPECT_FALSE(isPrime(4));
+  EXPECT_FALSE(isPrime(9));
+  EXPECT_FALSE(isPrime(100));
 }
 
-TEST(Task09_RotateLeft, RotateBySize) {
-  int arr[] = {1, 2, 3, 4, 5};
-  rotateLeft(arr, 5, 5);
-  int expected[] = {1, 2, 3, 4, 5};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+TEST(Task07_IsPrime, Prime) {
+  EXPECT_TRUE(isPrime(2));
+  EXPECT_TRUE(isPrime(3));
+  EXPECT_TRUE(isPrime(7));
+  EXPECT_TRUE(isPrime(13));
+  EXPECT_TRUE(isPrime(97));
 }
 
-TEST(Task09_RotateLeft, RotateMoreThanSize) {
-  int arr[] = {1, 2, 3, 4, 5};
-  rotateLeft(arr, 5, 7); // 7 % 5 = 2
-  int expected[] = {3, 4, 5, 1, 2};
-  for (int i = 0; i < 5; i++)
-    EXPECT_EQ(arr[i], expected[i]);
+TEST(Task07_IsPrime, Negative) { EXPECT_FALSE(isPrime(-5)); }
+
+// ========== Задание 8: Фибоначчи (0.5 балла) ==========
+TEST(Task08_FillFibonacci, SingleElement) {
+  int arr[1];
+  fillFibonacci(arr, 1);
+  EXPECT_EQ(arr[0], 0);
 }
 
-// ========== Задание 10: Слияние отсортированных (0.5 балла) ==========
-TEST(Task10_MergeSorted, BothNonEmpty) {
-  int a[] = {1, 3, 5};
-  int b[] = {2, 4, 6};
-  int result[6];
-  mergeSorted(a, 3, b, 3, result);
-  int expected[] = {1, 2, 3, 4, 5, 6};
+TEST(Task08_FillFibonacci, TwoElements) {
+  int arr[2];
+  fillFibonacci(arr, 2);
+  EXPECT_EQ(arr[0], 0);
+  EXPECT_EQ(arr[1], 1);
+}
+
+TEST(Task08_FillFibonacci, SixElements) {
+  int arr[6];
+  fillFibonacci(arr, 6);
+  int expected[] = {0, 1, 1, 2, 3, 5};
   for (int i = 0; i < 6; i++)
-    EXPECT_EQ(result[i], expected[i]);
+    EXPECT_EQ(arr[i], expected[i]);
 }
 
-TEST(Task10_MergeSorted, OneEmpty) {
+TEST(Task08_FillFibonacci, TenElements) {
+  int arr[10];
+  fillFibonacci(arr, 10);
+  int expected[] = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34};
+  for (int i = 0; i < 10; i++)
+    EXPECT_EQ(arr[i], expected[i]);
+}
+
+// ========== Задание 9: Скалярное произведение (0.5 балла) ==========
+TEST(Task09_DotProduct, SingleElement) {
+  int a[] = {3};
+  int b[] = {4};
+  EXPECT_EQ(dotProduct(a, b, 1), 12);
+}
+
+TEST(Task09_DotProduct, MultipleElements) {
   int a[] = {1, 2, 3};
-  int result[3];
-  mergeSorted(a, 3, NULL, 0, result);
-  for (int i = 0; i < 3; i++)
-    EXPECT_EQ(result[i], a[i]);
+  int b[] = {4, 5, 6};
+  EXPECT_EQ(dotProduct(a, b, 3), 32); // 1*4+2*5+3*6
 }
 
-TEST(Task10_MergeSorted, DifferentSizes) {
-  int a[] = {1, 5};
-  int b[] = {2, 3, 4, 6, 7};
-  int result[7];
-  mergeSorted(a, 2, b, 5, result);
-  int expected[] = {1, 2, 3, 4, 5, 6, 7};
-  for (int i = 0; i < 7; i++)
-    EXPECT_EQ(result[i], expected[i]);
+TEST(Task09_DotProduct, WithNegatives) {
+  int a[] = {1, -1, 2};
+  int b[] = {-3, 4, 5};
+  EXPECT_EQ(dotProduct(a, b, 3), 3); // -3+(-4)+10
 }
 
-// ========== Задание 11: Удаление дубликатов (0.5 балла) ==========
-TEST(Task11_RemoveDuplicates, NoDuplicates) {
+TEST(Task09_DotProduct, Orthogonal) {
+  int a[] = {1, 0};
+  int b[] = {0, 1};
+  EXPECT_EQ(dotProduct(a, b, 2), 0);
+}
+
+// ========== Задание 10: Подсчёт в диапазоне (0.5 балла) ==========
+TEST(Task10_CountInRange, AllInRange) {
   int arr[] = {1, 2, 3, 4, 5};
-  int newSize = removeDuplicates(arr, 5);
-  EXPECT_EQ(newSize, 5);
+  EXPECT_EQ(countInRange(arr, 5, 1, 5), 5);
 }
 
-TEST(Task11_RemoveDuplicates, AllSame) {
-  int arr[] = {3, 3, 3, 3};
-  int newSize = removeDuplicates(arr, 4);
-  EXPECT_EQ(newSize, 1);
-  EXPECT_EQ(arr[0], 3);
+TEST(Task10_CountInRange, NoneInRange) {
+  int arr[] = {1, 2, 3};
+  EXPECT_EQ(countInRange(arr, 3, 10, 20), 0);
 }
 
-TEST(Task11_RemoveDuplicates, SomeDuplicates) {
-  int arr[] = {1, 1, 2, 3, 3, 4, 5, 5};
-  int newSize = removeDuplicates(arr, 8);
-  EXPECT_EQ(newSize, 5);
+TEST(Task10_CountInRange, SomeInRange) {
+  int arr[] = {1, 5, 3, 8, 2, 7};
+  EXPECT_EQ(countInRange(arr, 6, 2, 5), 3); // 5, 3, 2
+
+  int arr2[] = {-5, -1, 0, 3, 7};
+  EXPECT_EQ(countInRange(arr2, 5, -1, 3), 3); // -1, 0, 3
+}
+
+TEST(Task10_CountInRange, BoundaryValues) {
+  int arr[] = {10, 20, 30};
+  EXPECT_EQ(countInRange(arr, 3, 10, 30), 3);
+  EXPECT_EQ(countInRange(arr, 3, 10, 10), 1);
+}
+
+// ========== Задание 11: Циклический сдвиг вправо (0.5 балла) ==========
+TEST(Task11_RotateRight, RotateByZero) {
+  int arr[] = {1, 2, 3, 4, 5};
+  rotateRight(arr, 5, 0);
   int expected[] = {1, 2, 3, 4, 5};
   for (int i = 0; i < 5; i++)
     EXPECT_EQ(arr[i], expected[i]);
 }
 
-// ========== Задание 12: Второй по величине (1 балл) ==========
-TEST(Task12_SecondLargest, AllSame) {
-  int arr[] = {5, 5, 5};
-  EXPECT_EQ(secondLargest(arr, 3), 5);
-}
-
-TEST(Task12_SecondLargest, TwoElements) {
-  int arr[] = {3, 7};
-  EXPECT_EQ(secondLargest(arr, 2), 3);
-}
-
-TEST(Task12_SecondLargest, MultipleElements) {
-  int arr[] = {3, 1, 4, 1, 5, 9, 2, 6};
-  EXPECT_EQ(secondLargest(arr, 8), 6);
-}
-
-TEST(Task12_SecondLargest, WithDuplicateMax) {
-  int arr[] = {9, 9, 5, 3};
-  EXPECT_EQ(secondLargest(arr, 4), 5);
-}
-
-// ========== Задание 13: Проверка отсортированности (1 балл) ==========
-TEST(Task13_IsSorted, EmptyAndSingle) {
-  int arr[] = {1};
-  EXPECT_TRUE(isSorted(arr, 1));
-}
-
-TEST(Task13_IsSorted, Sorted) {
+TEST(Task11_RotateRight, RotateByTwo) {
   int arr[] = {1, 2, 3, 4, 5};
-  EXPECT_TRUE(isSorted(arr, 5));
-
-  int arr2[] = {1, 1, 2, 3, 3};
-  EXPECT_TRUE(isSorted(arr2, 5));
+  rotateRight(arr, 5, 2);
+  int expected[] = {4, 5, 1, 2, 3};
+  for (int i = 0; i < 5; i++)
+    EXPECT_EQ(arr[i], expected[i]);
 }
 
-TEST(Task13_IsSorted, NotSorted) {
-  int arr[] = {1, 3, 2, 4, 5};
-  EXPECT_FALSE(isSorted(arr, 5));
-
-  int arr2[] = {5, 4, 3, 2, 1};
-  EXPECT_FALSE(isSorted(arr2, 5));
+TEST(Task11_RotateRight, RotateBySize) {
+  int arr[] = {1, 2, 3, 4, 5};
+  rotateRight(arr, 5, 5);
+  int expected[] = {1, 2, 3, 4, 5};
+  for (int i = 0; i < 5; i++)
+    EXPECT_EQ(arr[i], expected[i]);
 }
 
-// ========== Задание 14: Частота элемента (1 балл) ==========
-TEST(Task14_MaxFrequency, SingleElement) {
+TEST(Task11_RotateRight, RotateMoreThanSize) {
+  int arr[] = {1, 2, 3, 4, 5};
+  rotateRight(arr, 5, 7); // 7 % 5 = 2
+  int expected[] = {4, 5, 1, 2, 3};
+  for (int i = 0; i < 5; i++)
+    EXPECT_EQ(arr[i], expected[i]);
+}
+
+// ========== Задание 12: Медиана массива (1 балл) ==========
+TEST(Task12_ArrayMedian, SingleElement) {
   int arr[] = {42};
-  EXPECT_EQ(maxFrequency(arr, 1), 1);
+  EXPECT_DOUBLE_EQ(arrayMedian(arr, 1), 42.0);
 }
 
-TEST(Task14_MaxFrequency, AllSame) {
-  int arr[] = {7, 7, 7, 7};
-  EXPECT_EQ(maxFrequency(arr, 4), 4);
+TEST(Task12_ArrayMedian, OddSize) {
+  int arr[] = {3, 1, 2};
+  EXPECT_DOUBLE_EQ(arrayMedian(arr, 3), 2.0);
+
+  int arr2[] = {5, 1, 3, 2, 4};
+  EXPECT_DOUBLE_EQ(arrayMedian(arr2, 5), 3.0);
 }
 
-TEST(Task14_MaxFrequency, MixedFrequencies) {
-  int arr[] = {1, 3, 2, 3, 3, 1};
-  EXPECT_EQ(maxFrequency(arr, 6), 3); // 3 appears 3 times
+TEST(Task12_ArrayMedian, EvenSize) {
+  int arr[] = {4, 1, 3, 2};
+  EXPECT_DOUBLE_EQ(arrayMedian(arr, 4), 2.5);
 
-  int arr2[] = {1, 2, 3, 4, 5};
-  EXPECT_EQ(maxFrequency(arr2, 5), 1); // all appear once
+  int arr2[] = {1, 2};
+  EXPECT_DOUBLE_EQ(arrayMedian(arr2, 2), 1.5);
 }
 
-// ========== Задание 15: Two Sum (1.5 балла) ==========
-TEST(Task15_TwoSum, Found) {
-  int arr[] = {2, 7, 11, 15};
-  int *result = twoSum(arr, 4, 9);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(arr[result[0]] + arr[result[1]], 9);
-  free(result);
+TEST(Task12_ArrayMedian, DoesNotModifyOriginal) {
+  int arr[] = {3, 1, 2};
+  arrayMedian(arr, 3);
+  EXPECT_EQ(arr[0], 3);
+  EXPECT_EQ(arr[1], 1);
+  EXPECT_EQ(arr[2], 2);
 }
 
-TEST(Task15_TwoSum, NotFound) {
-  int arr[] = {1, 2, 3};
-  int *result = twoSum(arr, 3, 100);
-  EXPECT_EQ(result, nullptr);
+// ========== Задание 13: Все уникальны (1 балл) ==========
+TEST(Task13_AllUnique, SingleElement) {
+  int arr[] = {1};
+  EXPECT_TRUE(allUnique(arr, 1));
 }
 
-TEST(Task15_TwoSum, MultipleValid) {
-  int arr[] = {3, 2, 4};
-  int *result = twoSum(arr, 3, 6);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(arr[result[0]] + arr[result[1]], 6);
-  EXPECT_NE(result[0], result[1]);
-  free(result);
+TEST(Task13_AllUnique, AllDifferent) {
+  int arr[] = {1, 2, 3, 4, 5};
+  EXPECT_TRUE(allUnique(arr, 5));
 }
 
-TEST(Task15_TwoSum, WithNegatives) {
-  int arr[] = {-1, 5, 3, -4};
-  int *result = twoSum(arr, 4, -5);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(arr[result[0]] + arr[result[1]], -5);
-  free(result);
+TEST(Task13_AllUnique, HasDuplicates) {
+  int arr[] = {1, 2, 3, 2, 5};
+  EXPECT_FALSE(allUnique(arr, 5));
+
+  int arr2[] = {5, 5};
+  EXPECT_FALSE(allUnique(arr2, 2));
 }
 
-// ========== Задание 16: Фильтрация положительных (3 балла) ==========
-TEST(Task16_FilterPositive, AllPositive) {
-  int arr[] = {1, 2, 3};
+TEST(Task13_AllUnique, WithNegatives) {
+  int arr[] = {-1, 0, 1};
+  EXPECT_TRUE(allUnique(arr, 3));
+
+  int arr2[] = {-1, 2, -1};
+  EXPECT_FALSE(allUnique(arr2, 3));
+}
+
+// ========== Задание 14: Пересечение массивов (1 балл) ==========
+TEST(Task14_ArrayIntersection, NoCommon) {
+  int a[] = {1, 2, 3};
+  int b[] = {4, 5, 6};
   int resultSize;
-  int *result = filterPositive(arr, 3, &resultSize);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 3);
-  EXPECT_EQ(result[0], 1);
-  EXPECT_EQ(result[1], 2);
-  EXPECT_EQ(result[2], 3);
-  free(result);
-}
-
-TEST(Task16_FilterPositive, NoPositive) {
-  int arr[] = {-1, -2, 0, -3};
-  int resultSize;
-  int *result = filterPositive(arr, 4, &resultSize);
+  int *result = arrayIntersection(a, 3, b, 3, &resultSize);
   EXPECT_EQ(result, nullptr);
   EXPECT_EQ(resultSize, 0);
 }
 
-TEST(Task16_FilterPositive, Mixed) {
-  int arr[] = {-1, 2, -3, 4, 5};
+TEST(Task14_ArrayIntersection, SomeCommon) {
+  int a[] = {1, 2, 3, 4};
+  int b[] = {3, 4, 5, 6};
   int resultSize;
-  int *result = filterPositive(arr, 5, &resultSize);
+  int *result = arrayIntersection(a, 4, b, 4, &resultSize);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 3);
+  EXPECT_EQ(resultSize, 2);
+  // Результат должен содержать 3 и 4
+  int found3 = 0, found4 = 0;
+  for (int i = 0; i < resultSize; i++) {
+    if (result[i] == 3)
+      found3++;
+    if (result[i] == 4)
+      found4++;
+  }
+  EXPECT_EQ(found3, 1);
+  EXPECT_EQ(found4, 1);
+  free(result);
+}
+
+TEST(Task14_ArrayIntersection, WithDuplicates) {
+  int a[] = {1, 2, 2, 3};
+  int b[] = {2, 2, 4};
+  int resultSize;
+  int *result = arrayIntersection(a, 4, b, 3, &resultSize);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(resultSize, 2); // два двойки
   EXPECT_EQ(result[0], 2);
-  EXPECT_EQ(result[1], 4);
-  EXPECT_EQ(result[2], 5);
+  EXPECT_EQ(result[1], 2);
   free(result);
 }
 
-TEST(Task16_FilterPositive, EmptyArray) {
+TEST(Task14_ArrayIntersection, FullOverlap) {
+  int a[] = {1, 2, 3};
+  int b[] = {1, 2, 3};
   int resultSize;
-  int *result = filterPositive(NULL, 0, &resultSize);
+  int *result = arrayIntersection(a, 3, b, 3, &resultSize);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(resultSize, 3);
+  free(result);
+}
+
+// ========== Задание 15: Разность множеств (1.5 балла) ==========
+TEST(Task15_SetDifference, NoOverlap) {
+  int a[] = {1, 2, 3};
+  int b[] = {4, 5, 6};
+  int resultSize;
+  int *result = setDifference(a, 3, b, 3, &resultSize);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(resultSize, 3);
+  free(result);
+}
+
+TEST(Task15_SetDifference, FullOverlap) {
+  int a[] = {1, 2, 3};
+  int b[] = {1, 2, 3};
+  int resultSize;
+  int *result = setDifference(a, 3, b, 3, &resultSize);
   EXPECT_EQ(result, nullptr);
   EXPECT_EQ(resultSize, 0);
 }
 
-// ========== Задание 17: Транспонирование матрицы (3 балла) ==========
-TEST(Task17_MatrixTranspose, Square2x2) {
-  int matrix[] = {1, 2, 3, 4};
-  int *result = matrixTranspose(matrix, 2, 2);
-  ASSERT_NE(result, nullptr);
-  // [1,2; 3,4] -> [1,3; 2,4]
-  EXPECT_EQ(result[0], 1);
-  EXPECT_EQ(result[1], 3);
-  EXPECT_EQ(result[2], 2);
-  EXPECT_EQ(result[3], 4);
-  free(result);
-}
-
-TEST(Task17_MatrixTranspose, Rectangular2x3) {
-  int matrix[] = {1, 2, 3, 4, 5, 6};
-  int *result = matrixTranspose(matrix, 2, 3);
-  ASSERT_NE(result, nullptr);
-  // [1,2,3; 4,5,6] -> [1,4; 2,5; 3,6]
-  int expected[] = {1, 4, 2, 5, 3, 6};
-  for (int i = 0; i < 6; i++)
-    EXPECT_EQ(result[i], expected[i]);
-  free(result);
-}
-
-TEST(Task17_MatrixTranspose, SingleRow) {
-  int matrix[] = {1, 2, 3};
-  int *result = matrixTranspose(matrix, 1, 3);
-  ASSERT_NE(result, nullptr);
-  // [1,2,3] -> [1; 2; 3]
-  EXPECT_EQ(result[0], 1);
-  EXPECT_EQ(result[1], 2);
-  EXPECT_EQ(result[2], 3);
-  free(result);
-}
-
-TEST(Task17_MatrixTranspose, SingleColumn) {
-  int matrix[] = {1, 2, 3};
-  int *result = matrixTranspose(matrix, 3, 1);
-  ASSERT_NE(result, nullptr);
-  // [1; 2; 3] -> [1,2,3]
-  EXPECT_EQ(result[0], 1);
-  EXPECT_EQ(result[1], 2);
-  EXPECT_EQ(result[2], 3);
-  free(result);
-}
-
-// ========== Задание 18: Спиральный обход матрицы (4 балла) ==========
-TEST(Task18_SpiralOrder, Matrix3x3) {
-  int matrix[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+TEST(Task15_SetDifference, PartialOverlap) {
+  int a[] = {1, 2, 3, 4};
+  int b[] = {3, 4, 5};
   int resultSize;
-  int *result = spiralOrder(matrix, 3, 3, &resultSize);
+  int *result = setDifference(a, 4, b, 3, &resultSize);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 9);
-  int expected[] = {1, 2, 3, 6, 9, 8, 7, 4, 5};
-  for (int i = 0; i < 9; i++)
-    EXPECT_EQ(result[i], expected[i]);
+  EXPECT_EQ(resultSize, 2);
+  // Результат должен содержать 1 и 2
+  int found1 = 0, found2 = 0;
+  for (int i = 0; i < resultSize; i++) {
+    if (result[i] == 1)
+      found1++;
+    if (result[i] == 2)
+      found2++;
+  }
+  EXPECT_EQ(found1, 1);
+  EXPECT_EQ(found2, 1);
   free(result);
 }
 
-TEST(Task18_SpiralOrder, Matrix2x3) {
-  int matrix[] = {1, 2, 3, 4, 5, 6};
+TEST(Task15_SetDifference, DuplicatesInA) {
+  int a[] = {1, 1, 2, 2, 3};
+  int b[] = {2};
   int resultSize;
-  int *result = spiralOrder(matrix, 2, 3, &resultSize);
+  int *result = setDifference(a, 5, b, 1, &resultSize);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 6);
-  int expected[] = {1, 2, 3, 6, 5, 4};
-  for (int i = 0; i < 6; i++)
-    EXPECT_EQ(result[i], expected[i]);
+  EXPECT_EQ(resultSize, 2); // {1, 3} — каждый по одному разу
   free(result);
 }
 
-TEST(Task18_SpiralOrder, SingleRow) {
-  int matrix[] = {1, 2, 3, 4};
+// ========== Задание 16: Умножение матриц (3 балла) ==========
+TEST(Task16_MatrixMultiply, Square2x2) {
+  int a[] = {1, 2, 3, 4};
+  int b[] = {5, 6, 7, 8};
+  int *result = matrixMultiply(a, 2, 2, b, 2, 2);
+  ASSERT_NE(result, nullptr);
+  // [1*5+2*7, 1*6+2*8, 3*5+4*7, 3*6+4*8] = [19,22,43,50]
+  EXPECT_EQ(result[0], 19);
+  EXPECT_EQ(result[1], 22);
+  EXPECT_EQ(result[2], 43);
+  EXPECT_EQ(result[3], 50);
+  free(result);
+}
+
+TEST(Task16_MatrixMultiply, Rectangular) {
+  // A(2x3) * B(3x2) = C(2x2)
+  int a[] = {1, 2, 3, 4, 5, 6};
+  int b[] = {7, 8, 9, 10, 11, 12};
+  int *result = matrixMultiply(a, 2, 3, b, 3, 2);
+  ASSERT_NE(result, nullptr);
+  // [1*7+2*9+3*11, 1*8+2*10+3*12, 4*7+5*9+6*11, 4*8+5*10+6*12]
+  // = [58, 64, 139, 154]
+  EXPECT_EQ(result[0], 58);
+  EXPECT_EQ(result[1], 64);
+  EXPECT_EQ(result[2], 139);
+  EXPECT_EQ(result[3], 154);
+  free(result);
+}
+
+TEST(Task16_MatrixMultiply, Identity) {
+  int a[] = {1, 0, 0, 1};
+  int b[] = {5, 6, 7, 8};
+  int *result = matrixMultiply(a, 2, 2, b, 2, 2);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(result[0], 5);
+  EXPECT_EQ(result[1], 6);
+  EXPECT_EQ(result[2], 7);
+  EXPECT_EQ(result[3], 8);
+  free(result);
+}
+
+TEST(Task16_MatrixMultiply, VectorTimesVector) {
+  // Row vector (1x3) * Column vector (3x1) = scalar (1x1)
+  int a[] = {1, 2, 3};
+  int b[] = {4, 5, 6};
+  int *result = matrixMultiply(a, 1, 3, b, 3, 1);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(result[0], 32); // 1*4+2*5+3*6
+  free(result);
+}
+
+// ========== Задание 17: Решето Эратосфена (3 балла) ==========
+TEST(Task17_SieveOfEratosthenes, UpTo10) {
   int resultSize;
-  int *result = spiralOrder(matrix, 1, 4, &resultSize);
+  int *result = sieveOfEratosthenes(10, &resultSize);
   ASSERT_NE(result, nullptr);
   EXPECT_EQ(resultSize, 4);
-  int expected[] = {1, 2, 3, 4};
+  int expected[] = {2, 3, 5, 7};
   for (int i = 0; i < 4; i++)
     EXPECT_EQ(result[i], expected[i]);
   free(result);
 }
 
-TEST(Task18_SpiralOrder, Matrix4x4) {
-  int matrix[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
+TEST(Task17_SieveOfEratosthenes, UpTo2) {
   int resultSize;
-  int *result = spiralOrder(matrix, 4, 4, &resultSize);
+  int *result = sieveOfEratosthenes(2, &resultSize);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 16);
-  int expected[] = {1, 2, 3, 4, 8, 12, 16, 15, 14, 13, 9, 5, 6, 7, 11, 10};
-  for (int i = 0; i < 16; i++)
+  EXPECT_EQ(resultSize, 1);
+  EXPECT_EQ(result[0], 2);
+  free(result);
+}
+
+TEST(Task17_SieveOfEratosthenes, UpTo1) {
+  int resultSize;
+  int *result = sieveOfEratosthenes(1, &resultSize);
+  EXPECT_EQ(result, nullptr);
+  EXPECT_EQ(resultSize, 0);
+}
+
+TEST(Task17_SieveOfEratosthenes, UpTo30) {
+  int resultSize;
+  int *result = sieveOfEratosthenes(30, &resultSize);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(resultSize, 10);
+  int expected[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29};
+  for (int i = 0; i < 10; i++)
     EXPECT_EQ(result[i], expected[i]);
   free(result);
 }
 
-// ========== Задание 19: Разбиение строки (5 баллов) ==========
-TEST(Task19_StringSplit, SimpleComma) {
-  int count;
-  char **result = stringSplit("hello,world,test", ',', &count);
+// ========== Задание 18: Подмассив с макс. суммой — Кадане (4 балла) ==========
+TEST(Task18_MaxSubarraySum, AllPositive) {
+  int arr[] = {1, 2, 3, 4};
+  int *result = maxSubarraySum(arr, 4);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(count, 3);
-  EXPECT_STREQ(result[0], "hello");
-  EXPECT_STREQ(result[1], "world");
-  EXPECT_STREQ(result[2], "test");
-  for (int i = 0; i < count; i++)
-    free(result[i]);
+  EXPECT_EQ(result[0], 0);  // start
+  EXPECT_EQ(result[1], 3);  // end
+  EXPECT_EQ(result[2], 10); // sum
   free(result);
 }
 
-TEST(Task19_StringSplit, SinglePart) {
-  int count;
-  char **result = stringSplit("hello", ',', &count);
+TEST(Task18_MaxSubarraySum, Classic) {
+  int arr[] = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+  int *result = maxSubarraySum(arr, 9);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(count, 1);
-  EXPECT_STREQ(result[0], "hello");
-  free(result[0]);
+  EXPECT_EQ(result[0], 3); // start
+  EXPECT_EQ(result[1], 6); // end
+  EXPECT_EQ(result[2], 6); // sum = 4+(-1)+2+1
   free(result);
 }
 
-TEST(Task19_StringSplit, EmptyParts) {
-  int count;
-  char **result = stringSplit("a,,b", ',', &count);
+TEST(Task18_MaxSubarraySum, AllNegative) {
+  int arr[] = {-3, -5, -1, -4};
+  int *result = maxSubarraySum(arr, 4);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(count, 3);
-  EXPECT_STREQ(result[0], "a");
-  EXPECT_STREQ(result[1], "");
-  EXPECT_STREQ(result[2], "b");
-  for (int i = 0; i < count; i++)
-    free(result[i]);
+  EXPECT_EQ(result[0], 2);  // start (index of -1)
+  EXPECT_EQ(result[1], 2);  // end
+  EXPECT_EQ(result[2], -1); // max single element
   free(result);
 }
 
-TEST(Task19_StringSplit, DifferentDelimiter) {
-  int count;
-  char **result = stringSplit("one:two:three:four", ':', &count);
+TEST(Task18_MaxSubarraySum, SingleElement) {
+  int arr[] = {42};
+  int *result = maxSubarraySum(arr, 1);
   ASSERT_NE(result, nullptr);
-  EXPECT_EQ(count, 4);
-  EXPECT_STREQ(result[0], "one");
-  EXPECT_STREQ(result[1], "two");
-  EXPECT_STREQ(result[2], "three");
-  EXPECT_STREQ(result[3], "four");
-  for (int i = 0; i < count; i++)
-    free(result[i]);
-  free(result);
-}
-
-TEST(Task19_StringSplit, EmptyString) {
-  int count;
-  char **result = stringSplit("", ',', &count);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(count, 1);
-  EXPECT_STREQ(result[0], "");
-  free(result[0]);
-  free(result);
-}
-
-// ========== Задание 20: Умножение полиномов (5 баллов) ==========
-TEST(Task20_PolynomialMultiply, SimpleLinear) {
-  int a[] = {1, 2}; // 1 + 2x
-  int b[] = {3, 4}; // 3 + 4x
-  int resultSize;
-  int *result = polynomialMultiply(a, 2, b, 2, &resultSize);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 3);
-  // (1+2x)(3+4x) = 3 + 10x + 8x^2
-  EXPECT_EQ(result[0], 3);
-  EXPECT_EQ(result[1], 10);
-  EXPECT_EQ(result[2], 8);
-  free(result);
-}
-
-TEST(Task20_PolynomialMultiply, ConstantTimesPolynomial) {
-  int a[] = {5};       // 5
-  int b[] = {1, 2, 3}; // 1 + 2x + 3x^2
-  int resultSize;
-  int *result = polynomialMultiply(a, 1, b, 3, &resultSize);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 3);
-  EXPECT_EQ(result[0], 5);
-  EXPECT_EQ(result[1], 10);
-  EXPECT_EQ(result[2], 15);
-  free(result);
-}
-
-TEST(Task20_PolynomialMultiply, QuadraticTimesLinear) {
-  int a[] = {1, 0, 1}; // 1 + x^2
-  int b[] = {1, 1};    // 1 + x
-  int resultSize;
-  int *result = polynomialMultiply(a, 3, b, 2, &resultSize);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 4);
-  // (1 + x^2)(1 + x) = 1 + x + x^2 + x^3
-  EXPECT_EQ(result[0], 1);
-  EXPECT_EQ(result[1], 1);
-  EXPECT_EQ(result[2], 1);
-  EXPECT_EQ(result[3], 1);
-  free(result);
-}
-
-TEST(Task20_PolynomialMultiply, WithNegativeCoeffs) {
-  int a[] = {1, -1}; // 1 - x
-  int b[] = {1, 1};  // 1 + x
-  int resultSize;
-  int *result = polynomialMultiply(a, 2, b, 2, &resultSize);
-  ASSERT_NE(result, nullptr);
-  EXPECT_EQ(resultSize, 3);
-  // (1-x)(1+x) = 1 - x^2
-  EXPECT_EQ(result[0], 1);
+  EXPECT_EQ(result[0], 0);
   EXPECT_EQ(result[1], 0);
-  EXPECT_EQ(result[2], -1);
+  EXPECT_EQ(result[2], 42);
   free(result);
+}
+
+TEST(Task18_MaxSubarraySum, MixedWithMaxAtEnd) {
+  int arr[] = {-1, -2, 5, 6};
+  int *result = maxSubarraySum(arr, 4);
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(result[0], 2);
+  EXPECT_EQ(result[1], 3);
+  EXPECT_EQ(result[2], 11);
+  free(result);
+}
+
+// ========== Задание 19: Конвертация в систему счисления (5 баллов) ==========
+TEST(Task19_IntToBase, Zero) {
+  char *result = intToBase(0, 10);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "0");
+  free(result);
+}
+
+TEST(Task19_IntToBase, Decimal) {
+  char *result = intToBase(255, 10);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "255");
+  free(result);
+}
+
+TEST(Task19_IntToBase, Binary) {
+  char *result = intToBase(10, 2);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "1010");
+  free(result);
+}
+
+TEST(Task19_IntToBase, Hexadecimal) {
+  char *result = intToBase(255, 16);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "ff");
+  free(result);
+
+  char *result2 = intToBase(26, 16);
+  ASSERT_NE(result2, nullptr);
+  EXPECT_STREQ(result2, "1a");
+  free(result2);
+}
+
+TEST(Task19_IntToBase, Octal) {
+  char *result = intToBase(8, 8);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "10");
+  free(result);
+}
+
+TEST(Task19_IntToBase, Negative) {
+  char *result = intToBase(-10, 2);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "-1010");
+  free(result);
+
+  char *result2 = intToBase(-255, 16);
+  ASSERT_NE(result2, nullptr);
+  EXPECT_STREQ(result2, "-ff");
+  free(result2);
+}
+
+TEST(Task19_IntToBase, Base36) {
+  char *result = intToBase(35, 36);
+  ASSERT_NE(result, nullptr);
+  EXPECT_STREQ(result, "z");
+  free(result);
+
+  char *result2 = intToBase(36, 36);
+  ASSERT_NE(result2, nullptr);
+  EXPECT_STREQ(result2, "10");
+  free(result2);
+}
+
+// ========== Задание 20: Сортировка строк (5 баллов) ==========
+TEST(Task20_SortStrings, AlreadySorted) {
+  char s1[] = "apple";
+  char s2[] = "banana";
+  char s3[] = "cherry";
+  char *arr[] = {s1, s2, s3};
+  sortStrings(arr, 3);
+  EXPECT_STREQ(arr[0], "apple");
+  EXPECT_STREQ(arr[1], "banana");
+  EXPECT_STREQ(arr[2], "cherry");
+}
+
+TEST(Task20_SortStrings, ReverseSorted) {
+  char s1[] = "cherry";
+  char s2[] = "banana";
+  char s3[] = "apple";
+  char *arr[] = {s1, s2, s3};
+  sortStrings(arr, 3);
+  EXPECT_STREQ(arr[0], "apple");
+  EXPECT_STREQ(arr[1], "banana");
+  EXPECT_STREQ(arr[2], "cherry");
+}
+
+TEST(Task20_SortStrings, Unsorted) {
+  char s1[] = "delta";
+  char s2[] = "alpha";
+  char s3[] = "charlie";
+  char s4[] = "bravo";
+  char *arr[] = {s1, s2, s3, s4};
+  sortStrings(arr, 4);
+  EXPECT_STREQ(arr[0], "alpha");
+  EXPECT_STREQ(arr[1], "bravo");
+  EXPECT_STREQ(arr[2], "charlie");
+  EXPECT_STREQ(arr[3], "delta");
+}
+
+TEST(Task20_SortStrings, WithPrefixes) {
+  char s1[] = "test";
+  char s2[] = "testing";
+  char s3[] = "tester";
+  char *arr[] = {s1, s2, s3};
+  sortStrings(arr, 3);
+  EXPECT_STREQ(arr[0], "test");
+  EXPECT_STREQ(arr[1], "tester");
+  EXPECT_STREQ(arr[2], "testing");
+}
+
+TEST(Task20_SortStrings, SingleElement) {
+  char s1[] = "only";
+  char *arr[] = {s1};
+  sortStrings(arr, 1);
+  EXPECT_STREQ(arr[0], "only");
+}
+
+TEST(Task20_SortStrings, WithDuplicates) {
+  char s1[] = "banana";
+  char s2[] = "apple";
+  char s3[] = "banana";
+  char s4[] = "apple";
+  char *arr[] = {s1, s2, s3, s4};
+  sortStrings(arr, 4);
+  EXPECT_STREQ(arr[0], "apple");
+  EXPECT_STREQ(arr[1], "apple");
+  EXPECT_STREQ(arr[2], "banana");
+  EXPECT_STREQ(arr[3], "banana");
 }
