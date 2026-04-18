@@ -239,9 +239,7 @@ int *matrixMultiply(const int *a, int rowsA, int colsA, const int *b, int rowsB,
   for (int i = 0; i < rowsA; i++) {
       for (int j = 0; j < colsB; j++) {
           int sum = 0;
-          // k идет от 0 до colsA-1 (или rowsB-1, это одно и то же)
           for (int k = 0; k < colsA; k++) {
-              // a[i][k] * b[k][j]
               sum += a[i * colsA + k] * b[k * colsB + j];
           }
           result[i * colsB + j] = sum;
